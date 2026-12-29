@@ -4,7 +4,7 @@
  * @returns {Promise<Object>} Stock data from MOEX API
  */
 async function fetchMoexData(date, start = 0) {
-  const url = `http://iss.moex.com/iss/history/engines/stock/markets/shares/boards/tqbr/securities.json?date=${date}&start=${start}`;
+  const url = `https://iss.moex.com/iss/history/engines/stock/markets/shares/boards/tqbr/securities.json?date=${date}&start=${start}`;
   try {
     const response = await fetch(url);
     if (!response.ok) {
