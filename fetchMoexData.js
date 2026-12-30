@@ -4,7 +4,7 @@
  * @returns {Promise<Object>} Stock data from MOEX API
  */
 async function fetchMoexData(date, start = 0) {
-  const url = `https://iss.moex.com/iss/history/engines/stock/markets/shares/boards/tqbr/securities.json?date=${date}&start=${start}`;
+  const url = `http://iss.moex.com/iss/history/engines/stock/markets/shares/boards/tqbr/securities.json?date=${date}&start=${start}`;
   try {
     const response = await fetch(url);
     if (!response.ok) {
@@ -67,8 +67,8 @@ async function loadData(daysBack = 10) {
         const idxDate = columns.indexOf('TRADEDATE');
         const idxClose = columns.indexOf('CLOSE');
         if (idxName === -1 || idxVol === -1 || idxDate === -1 || idxClose === -1) {
-          console.log("cannot find all indexes");
-          alert("cannot find all indexes");
+          console.error("cannot find all indexes");
+//           alert("cannot find all indexes");
           return;
         }
         const data = a.history.data;
@@ -82,8 +82,8 @@ async function loadData(daysBack = 10) {
         const idxPageTotal = cursorColumns.indexOf("TOTAL");
         const idxPageSize = cursorColumns.indexOf("PAGESIZE");
         if (idxPageIndex === -1 || idxPageTotal === -1 || idxPageSize === -1) {
-          console.log("cannot find all indexes for page");
-          alert("cannot find all indexes for page");
+          console.error("cannot find all indexes for page");
+//           alert("cannot find all indexes for page");
           return;
         }
         const pageData = cursor.data[0];
@@ -97,7 +97,8 @@ async function loadData(daysBack = 10) {
         }
       } catch (error) {
         console.error('Ошибка при получении данных:', error);
-        alert("Ошибка при получении данных");
+//         alert("Ошибка при получении данных");
+        throw error;
       }
     }
   }
